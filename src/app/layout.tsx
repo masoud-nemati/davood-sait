@@ -1,9 +1,6 @@
 
-
 import "./globals.css";
-import { Header } from "@/app/components/Header";
-import Footer from "@/app/components/Footer";
-import ScrollToTop from "@/app/components/ScrollToTop/ScrollToTop";
+import SiteShell from "@/app/components/SiteShell";
 
 export const metadata = {
   title: "Masoud Nemati | Developer Portfolio",
@@ -29,8 +26,6 @@ export const metadata = {
   },
 };
 
-
-
 export default function RootLayout({
   children,
 }: {
@@ -39,12 +34,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-black text-white">
-        <Header />
-
-        <main>{children}</main>
-
-        <Footer />
-        <ScrollToTop />
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

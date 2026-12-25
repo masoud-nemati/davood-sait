@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -20,7 +19,7 @@ export default function ImageSlider({ images }: ImageSliderProps) {
   // Automatic slideshow
   useEffect(() => {
     if (images.length <= 1) return;
-
+    console.log("current index:", index);
     const timer = setInterval(() => {
       setIndex((i) => (i + 1) % images.length);
     }, 6000);
@@ -32,7 +31,6 @@ export default function ImageSlider({ images }: ImageSliderProps) {
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-black">
-
       {/* Background Image */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -101,10 +99,12 @@ export default function ImageSlider({ images }: ImageSliderProps) {
 
       {/* Slide Indicators */}
       {images.length > 1 && (
-        <div className="
+        <div
+          className="
           absolute bottom-8 left-1/2 -translate-x-1/2
           z-20 flex items-center gap-3
-        ">
+        "
+        >
           {images.map((_, i) => (
             <button
               key={i}
@@ -114,10 +114,9 @@ export default function ImageSlider({ images }: ImageSliderProps) {
               onClick={() => setIndex(i)}
               className={`
                 h-1.5 rounded-full transition-all duration-500
-                ${
-                  index === i
-                    ? "w-10 bg-yellow-400"
-                    : "w-3 bg-white/50 hover:bg-yellow-300"
+                ${index === i
+                  ? "w-10 bg-yellow-400"
+                  : "w-3 bg-white/50 hover:bg-yellow-300"
                 }
               `}
             />
@@ -126,12 +125,13 @@ export default function ImageSlider({ images }: ImageSliderProps) {
       )}
 
       {/* Golden Bottom Line */}
-      <div className="
+      <div
+        className="
         absolute bottom-0 left-0 w-full h-[2px]
         bg-gradient-to-r from-transparent
         via-yellow-500/70 to-transparent
-      " />
-
+      "
+      />
     </div>
   );
 }

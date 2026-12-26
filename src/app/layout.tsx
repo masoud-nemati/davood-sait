@@ -1,6 +1,7 @@
 
 import "./globals.css";
 import SiteShell from "@/app/components/SiteShell";
+import AnalyticsTracker from "@/app/components/AnalyticsTracker";
 
 export const metadata = {
   title: "Masoud Nemati | Developer Portfolio",
@@ -34,6 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-black text-white">
+        <AnalyticsTracker />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

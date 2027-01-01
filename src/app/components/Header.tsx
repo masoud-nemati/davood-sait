@@ -1,3 +1,4 @@
+
 'use client'
 
 import Link from "next/link"
@@ -22,14 +23,24 @@ export const Header: React.FC = () => {
     setSearch(e.target.value)
   }
 
-  // 🔥 Scroll effect
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20)
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    handleScroll()
+
     return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu()
+    }
+
+    window.addEventListener("keydown", handleEscape)
+    return () => window.removeEventListener("keydown", handleEscape)
   }, [])
 
   const filteredItems = navItems.filter(item =>
@@ -38,89 +49,97 @@ export const Header: React.FC = () => {
 
   return (
     <>
-      {/* HEADER */}
       <header
         className={`
-          sticky top-0 z-50 border-b border-white/10
+          sticky top-0 z-50
+          border-b border-white/[0.08]
+          bg-[#080808]/85
+          backdrop-blur-2xl
           transition-all duration-300
-
           ${scrolled
-            ? "h-14 bg-gray-900/40 backdrop-blur-xl shadow-lg shadow-black/40"
-            : "bg-gray-700/40 backdrop-blur-xl h-20"
+            ? "h-14 shadow-lg shadow-black/30"
+            : "h-20 shadow-sm shadow-black/10"
           }
         `}
       >
-
         <div
           className={`
-            w-full pl-2 pr-6 flex items-center justify-between
+            mx-auto flex h-full w-full max-w-[1600px]
+            items-center justify-between px-4 sm:px-6 lg:px-8
             transition-all duration-300
-
-            ${scrolled ? "h-14" : "h-20"}
           `}
         >
 
-          {/* LEFT */}
-          <div className="flex items-center gap-5">
+          {/* Logo & Search */}
+          <div className="flex min-w-0 items-center gap-5">
 
-            {/* LOGO */}
             <Link
               href="/home"
-              className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-all duration-300 hover:scale-105"
+              aria-label="Masoud Nemati Home"
+              className="group flex shrink-0 items-center transition duration-300 hover:opacity-80"
             >
               <Image
                 src="/logos/masoudnemati.png"
-                alt="logo"
+                alt="Masoud Nemati"
                 width={120}
-                height={55} // فقط یک نسبت ثابت
-                className={`
-    w-auto transition-all duration-300 hover:rotate-[-2deg]
-    ${scrolled ? "h-[45px]" : "h-[55px]"}
-  `}
+                height={55}
                 priority
+                className={`
+                  w-auto object-contain transition-all duration-300
+                  group-hover:scale-105
+                  ${scrolled ? "h-9" : "h-12 sm:h-14"}
+                `}
               />
             </Link>
 
-            {/* SEARCH (desktop) */}
-            <div className="hidden lg:block w-[260px]">
+            {/* Desktop Search */}
+            <div className="hidden w-[230px] lg:block xl:w-[270px]">
               <Input
                 variant="primary"
                 compsize="md"
                 placeholder="Search..."
                 value={search}
                 onChange={handleSearchChange}
-                className="bg-white/10 text-white border-white/20"
+                className="border-white/10 bg-white/[0.04] text-white placeholder:text-gray-500 focus-within:border-white/30"
               />
             </div>
-
           </div>
 
-          {/* DESKTOP NAV */}
-          <nav className="hidden lg:flex items-center gap-8">
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-6 xl:gap-8 lg:flex"
+          >
             {filteredItems.map(item => (
               <NavLink
                 key={item.href}
                 href={item.href}
-                className="text-gray-300 hover:text-white transition"
+                className="
+                  relative text-sm font-medium text-gray-400
+                  transition-colors duration-300
+                  hover:text-white
+                "
               >
                 {item.label}
               </NavLink>
             ))}
           </nav>
 
-          {/* MOBILE BUTTON */}
+          {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={toggleMenu}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
             className="
+              flex h-11 w-11 items-center justify-center
+              rounded-xl border border-white/10
+              bg-white/[0.04] text-white
+              transition-all duration-300
+              hover:border-white/25 hover:bg-white/10
               lg:hidden
-              w-10 h-10
-              flex items-center justify-center
-              rounded-full
-              bg-white/10
-              hover:bg-white/20
-              transition
             "
-            aria-label="menu"
           >
             <IconBar strokeWidth={2} />
           </button>
@@ -128,23 +147,30 @@ export const Header: React.FC = () => {
         </div>
       </header>
 
-      {/* BACKDROP */}
-      <div
+      {/* Backdrop */}
+      <button
+        type="button"
+        aria-label="Close navigation menu"
+        tabIndex={isOpen ? 0 : -1}
         onClick={closeMenu}
         className={`
-          fixed inset-0 bg-black/60 z-40 transition-opacity
-          ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}
+          fixed inset-0 z-40 bg-black/70 backdrop-blur-sm
+          transition-opacity duration-300
+          ${isOpen ? "visible opacity-100" : "invisible opacity-0"}
         `}
       />
 
-      {/* MOBILE DRAWER */}
+      {/* Mobile Drawer */}
       <aside
+        id="mobile-navigation"
+        aria-hidden={!isOpen}
         className={`
-          fixed top-0 right-0 h-full w-[300px]
-          bg-black/95 backdrop-blur-xl
+          fixed right-0 top-0 z-50
+          h-dvh w-[300px] max-w-[85vw]
           border-l border-white/10
-          z-50
-          transition-transform duration-300
+          bg-[#090909]/95 backdrop-blur-2xl
+          shadow-2xl shadow-black/50
+          transition-transform duration-300 ease-out
           ${isOpen ? "translate-x-0" : "translate-x-full"}
         `}
       >

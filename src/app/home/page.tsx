@@ -17,19 +17,16 @@ export default function HomePage() {
     <main className="min-h-screen bg-black text-white">
 
       {/* HERO */}
-      <section className="relative w-full h-[650px] md:h-[750px] overflow-hidden">
+      <section className="relative h-[560px] w-full overflow-hidden sm:h-[620px] lg:h-[700px]">
 
-        {/* Full Background Slider */}
         <div className="absolute inset-0 z-0">
           <ImageSlider images={homeSliderImages} />
         </div>
 
-        {/* Cinematic Overlay */}
         <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/20" />
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
 
-        {/* Hero Text */}
-        <div className="relative z-20 flex items-center h-full max-w-6xl mx-auto px-6">
+        <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-6 lg:px-10">
 
           <motion.div
             initial={{ opacity: 0, y: 35 }}
@@ -37,46 +34,46 @@ export default function HomePage() {
             transition={{ duration: 1 }}
             className="max-w-3xl"
           >
-            <p className="text-yellow-400 text-xs md:text-sm tracking-[0.4em] uppercase mb-6">
+            <p className="mb-5 text-xs uppercase tracking-[0.3em] text-yellow-400 sm:text-sm sm:tracking-[0.4em]">
               Welcome to my website
             </p>
 
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold leading-tight">
+            <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-7xl">
               Ideas, Creativity
-              <span className="block text-yellow-400 mt-2">
+              <span className="mt-2 block text-yellow-400">
                 & Technology
               </span>
             </h1>
 
-            <div className="w-24 h-[2px] bg-yellow-500 my-8" />
+            <div className="my-7 h-[2px] w-20 bg-yellow-500 sm:my-8 sm:w-24" />
 
-            <p className="text-gray-200 text-base md:text-xl leading-relaxed max-w-2xl">
+            <p className="max-w-2xl text-base leading-relaxed text-gray-200 sm:text-lg lg:text-xl">
               Exploring technology, building digital experiences
               and sharing knowledge through creativity and innovation.
             </p>
 
-            <div className="flex flex-wrap gap-3 mt-7">
+            <div className="mt-6 flex flex-wrap gap-3">
               {["Developer", "Designer", "Creator"].map((item) => (
                 <span
                   key={item}
-                  className="border border-yellow-500/40 rounded-full px-4 py-2 text-sm text-yellow-300 bg-black/40"
+                  className="rounded-full border border-yellow-500/40 bg-black/40 px-4 py-2 text-sm text-yellow-300"
                 >
                   {item}
                 </span>
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-4 mt-10">
+            <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/blog"
-                className="px-8 py-3 rounded-full bg-yellow-500 hover:bg-yellow-400 text-black font-semibold transition-all duration-300 hover:scale-105"
+                className="rounded-full bg-yellow-500 px-7 py-3 font-semibold text-black transition duration-300 hover:scale-105 hover:bg-yellow-400"
               >
                 Explore My Blogs →
               </Link>
 
               <Link
                 href="/about"
-                className="px-8 py-3 rounded-full border border-yellow-500 text-yellow-400 hover:bg-yellow-500 hover:text-black transition-all duration-300"
+                className="rounded-full border border-yellow-500 px-7 py-3 text-yellow-400 transition duration-300 hover:bg-yellow-500 hover:text-black"
               >
                 About Me
               </Link>
@@ -86,17 +83,17 @@ export default function HomePage() {
       </section>
 
       {/* BLOG */}
-      <section className="py-16 md:py-20">
+      <section className="py-10 sm:py-12 lg:py-14">
         <LatestBlogs limit={3} />
       </section>
 
       {/* SKILLS */}
-      <section className="py-12 md:py-16">
+      <section className="py-8 sm:py-10 lg:py-12">
         <LatestSkills />
       </section>
 
       {/* ABOUT */}
-      <section className="py-12 md:py-16">
+      <section className="pb-12 pt-8 sm:pb-16 sm:pt-10">
         <SectionDivider title="About Me" />
         <AboutSectionContainer />
       </section>
